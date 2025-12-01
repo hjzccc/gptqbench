@@ -590,8 +590,8 @@ void marlin_mm(const void* A, const void* B, void* C, void* C_tmp, void* b_bias,
                          cudaDevAttrMaxSharedMemoryPerBlockOptin, dev);
   TORCH_CHECK(max_shared_mem > 0);
 
-  int max_par = 16;
-  if (prob_n <= 4096) max_par = 16 * 8;
+  int max_par = 64;  // or higher
+  if (prob_n <= 4096) max_par = 64 * 8;
   int max_shared_mem_new = max_shared_mem;
   int rest_m = prob_m;
   int max_thread_m_blocks = 4;
